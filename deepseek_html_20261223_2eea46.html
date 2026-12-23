@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Аришки ❄️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background:
+      radial-gradient(circle at 50% 0%, #263963 0%, #131c36 45%, #080d1a 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #f0f4ff;
+    position: relative;
+  }
+
+  /* Верхнее сияние гирлянды */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90vw;
+    height: 260px;
+    background: radial-gradient(ellipse at center, rgba(255, 215, 120, 0.22) 0%, rgba(255, 107, 157, 0.08) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Падающий снег и огоньки */
+  .snow-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .flake {
+    position: absolute;
+    top: -40px;
+    opacity: 0;
+    animation: fallDown linear infinite;
+    user-select: none;
+  }
+
+  @keyframes fallDown {
+    0% {
+      transform: translateY(-40px) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 0.9; }
+    85% { opacity: 0.85; }
+    100% {
+      transform: translateY(105vh) translateX(40px) rotate(260deg);
+      opacity: 0;
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+    text-align: center;
+  }
+
+  .title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: #ffd97d;
+    text-shadow: 0 0 18px rgba(255, 200, 90, 0.55), 0 4px 18px rgba(0, 0, 0, 0.5);
+    margin-bottom: 12px;
+    animation: fadeInDown 1.2s ease-out;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: #c7d7ff;
+    font-style: italic;
+    margin-bottom: 50px;
+    animation: fadeIn 1.5s ease-out 0.3s both;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 28px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 0 24px rgba(255, 215, 120, 0.08);
+    border: 1px solid rgba(255, 217, 125, 0.35);
+    animation: fadeInUp 0.9s ease-out both;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(255, 217, 125, 0.75);
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.5),
+      0 0 35px rgba(255, 200, 90, 0.25);
+  }
+
+  .card:nth-child(1) { animation-delay: 0.4s; }
+  .card:nth-child(2) { animation-delay: 0.6s; }
+  .card:nth-child(3) { animation-delay: 0.8s; }
+  .card:nth-child(4) { animation-delay: 1.0s; }
+  .card:nth-child(5) { animation-delay: 1.2s; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 217, 125, 0.45));
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  .card-text {
+    font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+    line-height: 1.7;
+    color: #eef3ff;
+  }
+
+  /* Праздничная карточка-послание */
+  .card.hint {
+    background: linear-gradient(135deg, rgba(255, 217, 125, 0.14), rgba(255, 107, 157, 0.12));
+    border: 1px dashed rgba(255, 217, 125, 0.7);
+  }
+
+  .card.hint .card-text {
+    font-style: italic;
+  }
+
+  .card.hint .emphasis {
+    display: inline-block;
+    margin-top: 10px;
+    font-style: normal;
+    font-weight: 700;
+    color: #ffd97d;
+    text-shadow: 0 0 12px rgba(255, 200, 90, 0.4);
+  }
+
+  .heart-btn {
+    margin-top: 40px;
+    padding: 18px 44px;
+    font-size: 1.15rem;
+    font-family: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #c9184a 0%, #ff4d6d 55%, #e0a96d 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow:
+      0 8px 28px rgba(255, 77, 109, 0.45),
+      0 0 22px rgba(255, 215, 120, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: fadeIn 1.2s ease-out 1.3s both;
+    letter-spacing: 0.5px;
+  }
+
+  .heart-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+      0 14px 38px rgba(255, 77, 109, 0.6),
+      0 0 32px rgba(255, 215, 120, 0.5);
+  }
+
+  .heart-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(150px);
+    background: rgba(15, 22, 42, 0.92);
+    color: #ffd97d;
+    border: 1px solid rgba(255, 217, 125, 0.45);
+    padding: 18px 32px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.55),
+      0 0 25px rgba(255, 200, 90, 0.25);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100;
+    max-width: 90vw;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .final {
+    margin-top: 60px;
+    font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+    font-style: italic;
+    color: #c7d7ff;
+    line-height: 1.8;
+    animation: fadeIn 1.5s ease-out 1.8s both;
+  }
+
+  .signature {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+    font-style: normal;
+    color: #ffd97d;
+    font-size: 1.2em;
+    text-shadow: 0 0 14px rgba(255, 200, 90, 0.4);
+  }
+</style>
+</head>
+<body>
+
+<div class="snow-layer" id="snowLayer"></div>
+
+<div class="container">
+  <h1 class="title">Для Аришки ❄️</h1>
+  <p class="subtitle">потому что ты — самое тёплое чудо в моём мире</p>
+
+  <div class="card">
+    <div class="card-icon">☀️</div>
+    <p class="card-text">
+      Аришка, ты — как утреннее солнце в зимний день: с тобой становится светлее,
+      теплее и хочется улыбаться просто так, без причины. Спасибо, что ты есть.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🌷</div>
+    <p class="card-text">
+      В твоей улыбке — весна, даже когда за окном снег. В твоём смехе — музыка.
+      А в твоих глазах я каждый раз нахожу что-то новое, чем хочу любоваться
+      бесконечно, Аришка.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🕯️</div>
+    <p class="card-text">
+      С тобой мир становится мягче и уютнее, как тёплый дом в новогоднюю ночь.
+      Рядом с тобой хочется быть лучше — и одновременно можно просто быть собой.
+      Это самое дорогое.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🎁</div>
+    <p class="card-text">
+      Ты заслуживаешь всех огоньков гирлянд, всех звёзд на зимнем небе
+      и всех добрых слов. Но самое главное — ты заслуживаешь быть счастливой
+      каждый день.
+    </p>
+  </div>
+
+  <div class="card hint">
+    <div class="card-icon">✨</div>
+    <p class="card-text">
+      И ещё одно: я часто думаю о тебе и берегу в сердце все наши тёплые моменты.
+      <span class="emphasis">Пусть этот сайт согревает тебя, когда захочешь улыбнуться 💗</span>
+    </p>
+  </div>
+
+  <button class="heart-btn" id="loveBtn">Нажми на меня ✨</button>
+
+  <p class="final">
+    Аришка, ты — моё самое тёплое «доброе утро» и самое уютное «спокойной ночи».
+    <span class="signature">— с любовью ✨</span>
+  </p>
+</div>
+
+<div class="toast" id="toast">С Новым годом, Аришка ✨</div>
+
+<script>
+  const snowLayer = document.getElementById('snowLayer');
+  const symbols = ['❄️', '❄️', '❄️', '✨', '🌟', '🤍', '💗', '☃️'];
+
+  function createFlake() {
+    const flake = document.createElement('div');
+    flake.className = 'flake';
+    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = (12 + Math.random() * 20) + 'px';
+    const duration = 7 + Math.random() * 8;
+    flake.style.animationDuration = duration + 's';
+    flake.style.animationDelay = Math.random() * 1.5 + 's';
+    flake.style.opacity = 0.4 + Math.random() * 0.5;
+    snowLayer.appendChild(flake);
+    setTimeout(() => flake.remove(), (duration + 2) * 1000);
+  }
+
+  for (let i = 0; i < 18; i++) setTimeout(createFlake, i * 300);
+  setInterval(createFlake, 650);
+
+  const messages = [
+    'С Новым годом, Аришка ✨',
+    'Аришка — чудо 💕',
+    'С тобой даже зима теплее ❄️',
+    'Аришка, спасибо, что ты есть ✨',
+    'Ты — моё новогоднее чудо 🎄',
+    'Обнимаю тебя, Аришка 🤗',
+    'Пусть все желания сбудутся 🌟',
+    'Аришка, улыбнись, пожалуйста 😊',
+    'Ты украшаешь мир ярче гирлянд ✨',
+    'С тобой тепло в любой мороз ☕',
+    'Аришка — моя вселенная 🌙',
+    'Думаю о тебе, Аришка ☁️',
+    'Пусть этот год будет добрым к тебе 🎁',
+    'Берегу тебя в своём сердце 🤍'
+  ];
+
+  const btn = document.getElementById('loveBtn');
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  btn.addEventListener('click', () => {
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    toast.textContent = msg;
+    toast.classList.add('show');
+
+    for (let i = 0; i < 12; i++) {
+      setTimeout(createFlake, i * 60);
+    }
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  });
+</script>
+
+</body>
+</html>
